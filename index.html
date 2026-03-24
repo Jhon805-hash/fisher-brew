@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fisher Brew Café</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== AUTH OVERLAY ===== -->
+<div id="authOverlay" class="auth-overlay">
+  <div class="auth-bg-decor">
+    <div class="auth-bg-circle c1"></div>
+    <div class="auth-bg-circle c2"></div>
+    <div class="auth-bg-circle c3"></div>
+  </div>
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="auth-brand-emblem">☕</div>
+      <h1 class="auth-brand-name">Fisher Brew</h1>
+      <p class="auth-brand-tagline">Crafted with passion, served with love</p>
+    </div>
+    <div class="auth-left-quote">
+      <p>"Every cup is a moment of pure craft."</p>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box">
+      <!-- Logo at top of card -->
+      <div class="auth-logo-top">
+        <img
+          class="auth-logo-img"
+          src="logo.jpg"
+          alt="Fisher Brew Café Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+        />
+        <div class="auth-logo-img-fallback" style="display:none;">☕</div>
+        <div>
+          <div class="auth-cafe-name">Fisher Brew Café</div>
+          <div class="auth-cafe-tagline">Crafted with passion, served with love</div>
+        </div>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm" class="auth-form active">
+        <div class="auth-form-title">Welcome back</div>
+        <div class="auth-form-sub">Sign in to your account</div>
+        <div class="input-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="loginUsername" placeholder="Enter username" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrap password-wrap">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" placeholder="Enter password" />
+            <button class="toggle-pw" type="button" onclick="togglePw('loginPassword', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="auth-error" id="loginError"></div>
+        <div class="auth-links">
+          <span class="forgot-link" onclick="switchTab('forgot')">Forgot password?</span>
+        </div>
+        <button class="auth-btn" onclick="handleLogin()">Sign In <i class="fas fa-arrow-right"></i></button>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="auth-btn guest-btn" onclick="handleGuestLogin()"><i class="fas fa-user-secret"></i> Continue as Guest</button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" class="auth-form">
+        <div class="auth-form-title">Create Account</div>
+        <div class="auth-form-sub">Join the Fisher Brew family</div>
+        <div class="input-group">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <i class="fas fa-id-card input-icon"></i>
+            <input type="text" id="regName" placeholder="Your full name" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-at input-icon"></i>
+            <input type="text" id="regUsername" placeholder="Choose a username" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrap password-wrap">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="regPassword" placeholder="Choose a password" />
+            <button class="toggle-pw" type="button" onclick="togglePw('regPassword', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap password-wrap">
+            <i class="fas fa-shield-alt input-icon"></i>
+            <input type="password" id="regConfirm" placeholder="Confirm your password" />
+            <button class="toggle-pw" type="button" onclick="togglePw('regConfirm', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="auth-error" id="registerError"></div>
+        <button class="auth-btn" onclick="handleRegister()">Create Account <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <div id="forgotForm" class="auth-form">
+        <button class="back-btn" onclick="switchTab('login')"><i class="fas fa-arrow-left"></i> Back to Sign In</button>
+        <div class="auth-form-title">Reset Password</div>
+        <div class="auth-form-sub">Enter your credentials to reset</div>
+        <div class="input-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="forgotUsername" placeholder="Your username" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Full Name (verification)</label>
+          <div class="input-wrap">
+            <i class="fas fa-id-card input-icon"></i>
+            <input type="text" id="forgotName" placeholder="Your registered full name" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>New Password</label>
+          <div class="input-wrap password-wrap">
+            <i class="fas fa-key input-icon"></i>
+            <input type="password" id="forgotNewPw" placeholder="Enter new password" />
+            <button class="toggle-pw" type="button" onclick="togglePw('forgotNewPw', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="auth-error" id="forgotError"></div>
+        <div class="auth-success" id="forgotSuccess"></div>
+        <button class="auth-btn" onclick="handleForgotPassword()">Reset Password <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="adminPanel" class="admin-panel hidden">
+  <div class="admin-sidebar">
+    <div class="admin-sidebar-logo">
+      <span class="admin-logo-text">Fisher Brew</span>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-label">OVERVIEW</div>
+      <button class="admin-nav-item active" onclick="showAdminSection('dashboard')" id="navDashboard">
+        <i class="fas fa-chart-line"></i><span>Dashboard</span>
+      </button>
+      <button class="admin-nav-item" onclick="showAdminSection('orders')" id="navOrders">
+        <i class="fas fa-receipt"></i><span>Orders</span>
+        <span class="nav-badge" id="orderBadge">0</span>
+      </button>
+      <div class="admin-nav-label">MANAGEMENT</div>
+      <button class="admin-nav-item" onclick="showAdminSection('prices')" id="navPrices">
+        <i class="fas fa-tags"></i><span>Adjust Prices</span>
+      </button>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <button class="admin-nav-item view-store-btn" onclick="goToStore()">
+        <i class="fas fa-store"></i><span>View Store</span>
+      </button>
+      <button class="admin-nav-item logout" onclick="handleLogout()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="admin-main">
+    <!-- DASHBOARD -->
+    <div id="adminSectionDashboard" class="admin-section-page active">
+      <div class="admin-page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome back, Administrator</p>
+        </div>
+        <div class="admin-date" id="adminDate"></div>
+      </div>
+      <div class="admin-stats">
+        <div class="stat-card stat-products">
+          <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+          <div class="stat-content">
+            <span id="statProducts">0</span>
+            <p>Total Products</p>
+          </div>
+          <div class="stat-sparkline"></div>
+        </div>
+        <div class="stat-card stat-users">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-content">
+            <span id="statUsers">0</span>
+            <p>Registered Users</p>
+          </div>
+        </div>
+        <div class="stat-card stat-orders">
+          <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+          <div class="stat-content">
+            <span id="statOrders">0</span>
+            <p>Total Orders</p>
+          </div>
+        </div>
+        <div class="stat-card stat-status">
+          <div class="stat-icon"><i class="fas fa-circle"></i></div>
+          <div class="stat-content">
+            <span class="status-live">LIVE</span>
+            <p>Store Status</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h2><i class="fas fa-users"></i> Registered Users</h2>
+        </div>
+        <div id="registeredUsersTable"></div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="adminSectionOrders" class="admin-section-page">
+      <div class="admin-page-header">
+        <div>
+          <h1>Orders</h1>
+          <p>View and manage all customer orders</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h2><i class="fas fa-receipt"></i> All Orders</h2>
+        </div>
+        <div id="allOrdersTable"></div>
+      </div>
+    </div>
+
+    <!-- ADJUST PRICES -->
+    <div id="adminSectionPrices" class="admin-section-page">
+      <div class="admin-page-header">
+        <div>
+          <h1>Adjust Prices</h1>
+          <p>Update product prices across the menu</p>
+        </div>
+        <button class="admin-save-all-btn" onclick="saveAllPrices()"><i class="fas fa-save"></i> Save All Changes</button>
+      </div>
+      <div class="admin-card">
+        <div class="admin-menu-filters" id="adminMenuFilters">
+          <button class="admin-filter-btn active" onclick="adminFilterMenu('all', this)">All</button>
+          <button class="admin-filter-btn" onclick="adminFilterMenu('coffee', this)">☕ Coffee</button>
+          <button class="admin-filter-btn" onclick="adminFilterMenu('noncoffee', this)">🍹 Non-Coffee</button>
+          <button class="admin-filter-btn" onclick="adminFilterMenu('pastry', this)">🥐 Pastries</button>
+          <button class="admin-filter-btn" onclick="adminFilterMenu('cake', this)">🍰 Cakes</button>
+          <button class="admin-filter-btn" onclick="adminFilterMenu('meal', this)">🥪 Meals</button>
+          <button class="admin-filter-btn" onclick="adminFilterMenu('healthy', this)">🥗 Healthy</button>
+        </div>
+        <div class="price-cap-notice">
+          <i class="fas fa-info-circle"></i>
+          Maximum price per item: <strong>₱999</strong>
+        </div>
+        <div class="admin-price-grid" id="adminPriceGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN SITE ===== -->
+<div id="mainSite" class="hidden">
+
+<nav class="navbar" id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-circle">
+      <img
+        src="logo.jpg"
+        alt="Fisher Brew Logo"
+        class="nav-logo-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      />
+      <span class="nav-logo-fallback" style="display:none;">☕</span>
+    </div>
+    <span class="nav-logo-text">Fisher Brew <em>Café</em></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#menu" class="nav-link">Menu</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="admin-back-btn hidden" id="adminBackBtn" onclick="backToAdmin()">
+      <i class="fas fa-shield-alt"></i> <span>Admin Panel</span>
+    </button>
+    <div class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+    <div class="user-info" id="userInfo">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <span id="userDisplayName"></span>
+      <span class="guest-badge hidden" id="guestBadge">Guest</span>
+      <button class="logout-btn" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-video-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-line"></span>
+      <span>Artisan · Premium · Handcrafted</span>
+      <span class="hero-line"></span>
+    </div>
+    <h1 class="hero-title">Crafted Coffee,<br /><em>Perfect Moments</em></h1>
+    <p class="hero-subtitle">Experience the art of coffee at Fisher Brew Café, where every cup tells a story of carefully sourced beans, expert brewing, and genuine passion for flavor.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">
+        <span>Explore Menu</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+      <a href="#about" class="btn-secondary">
+        <span>Our Story</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span>Scroll</span>
+  </div>
+  
+  </div>
+</section>
+
+
+
+<!-- MENU SECTION -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <p class="section-eyebrow"><span></span> Our Menu <span></span></p>
+    <h2 class="section-title">Curated <em>Flavors</em></h2>
+    <p class="section-sub">Explore our carefully crafted selection of beverages and bites</p>
+  </div>
+
+  <div class="customize-banner">
+    <div class="customize-banner-bg"></div>
+    <div class="customize-banner-text">
+      <div class="customize-banner-icon">✨</div>
+      <div>
+        <strong>Can't find what you're craving?</strong>
+        <span>Build your own custom drink or dish — your way, your taste.</span>
+      </div>
+    </div>
+    <button class="customize-banner-btn" onclick="openCustomize()">
+      <i class="fas fa-sliders-h"></i> Customize Order
+    </button>
+  </div>
+
+  <div class="menu-filters">
+    <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+    <button class="filter-btn" onclick="filterMenu('coffee', this)">☕ Coffee</button>
+    <button class="filter-btn" onclick="filterMenu('noncoffee', this)">🍹 Non-Coffee</button>
+    <button class="filter-btn" onclick="filterMenu('pastry', this)">🥐 Pastries</button>
+    <button class="filter-btn" onclick="filterMenu('cake', this)">🍰 Cakes</button>
+    <button class="filter-btn" onclick="filterMenu('meal', this)">🥪 Light Meals</button>
+    <button class="filter-btn" onclick="filterMenu('healthy', this)">🥗 Healthy</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-decor-line"></div>
+  <div class="about-img-col">
+    <div class="about-img-wrap">
+      <img src="coffee.jpg" alt="Café Interior" onerror="this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80'" />
+      <div class="about-img-overlay"></div>
+      <div class="about-badge">
+        <span class="badge-num">5★</span>
+        <span class="badge-text">Happy to Serve</span>
+      </div>
+      <div class="about-img-accent"></div>
+    </div>
+  </div>
+  <div class="about-text-col">
+    <p class="section-eyebrow"><span></span> Our Story <span></span></p>
+    <h2 class="section-title">Passion in <em>Every Cup</em></h2>
+    <p>In a small corner where people gather to relax, our café was built on a simple idea — serve every cup with care and quality. From the first grind of coffee beans to the final pour into the cup, every step is done with passion and attention.</p>
+    <p>We believe that coffee is more than just a drink. It's a moment of comfort, a pause in a busy day, and sometimes the little reward people look forward to.</p>
+    <p>Here, every drink is made with heart, every flavor is crafted with care, and every customer is welcomed like a friend.</p>
+    <div class="about-stats">
+      <div class="about-stat">
+        <strong>50+</strong>
+        <span>Menu Items</span>
+      </div>
+      <div class="about-stat-divider"></div>
+      <div class="about-stat">
+        <strong>5★</strong>
+        <span>Rated Café</span>
+      </div>
+      <div class="about-stat-divider"></div>
+      <div class="about-stat">
+        <strong>10K+</strong>
+        <span>Happy Guests</span>
+      </div>
+    </div>
+    <a href="#menu" class="btn-primary" style="display:inline-flex;margin-top:8px;">View Our Menu <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <p class="section-eyebrow"><span></span> Get in Touch <span></span></p>
+    <h2 class="section-title">Visit <em>Us</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <h3>Location</h3>
+      <p>123 Brew Street, Taguig City, Metro Manila, Philippines</p>
+    </div>
+    <div class="contact-card contact-card-featured">
+      <div class="contact-card-icon"><i class="fas fa-clock"></i></div>
+      <h3>Hours</h3>
+      <p>Mon–Fri: 7AM – 10PM<br/>Sat–Sun: 8AM – 11PM</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+      <h3>Contact</h3>
+      <p>+63 912 345 6789<br/>hello@fisherbrewcafe.ph</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">☕ Fisher Brew Café</div>
+      <p>Where every cup is a crafted experience. Premium coffee, warm atmosphere, unforgettable moments.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-links-grid">
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#menu">Coffee Drinks</a></li>
+          <li><a href="#menu">Non-Coffee</a></li>
+          <li><a href="#menu">Pastries</a></li>
+          <li><a href="#menu">Cakes &amp; Desserts</a></li>
+          <li><a href="#menu">Meals</a></li>
+          <li><a href="#menu">Healthy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact-list">
+          <li><i class="fas fa-map-marker-alt"></i> 123 Brew Street, QC, PH</li>
+          <li><i class="fas fa-phone"></i> +63 912 345 6789</li>
+          <li><i class="fas fa-envelope"></i> hello@fisherbrewcafe.ph</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Fisher Brew Café. All rights reserved.</p>
+    <p>Made with ☕ and love in the Philippines</p>
+  </div>
+</footer>
+
+</div><!-- end mainSite -->
+
+<!-- CART PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <div class="cart-header-left">
+      <h3>Your Order</h3>
+      <span class="cart-count-label" id="cartCountLabel">0 items</span>
+    </div>
+    <button class="cart-close-btn" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₱0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="handleCheckout()">
+      <span>Proceed to Checkout</span>
+      <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="productModal">
+  <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+  <div class="modal-img-wrap">
+    <img id="modalImg" src="" alt="" />
+    <div class="modal-img-overlay"></div>
+    <span class="modal-cat-badge" id="modalCategory"></span>
+  </div>
+  <div class="modal-info">
+    <h2 id="modalName"></h2>
+    <p class="modal-price" id="modalPrice"></p>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-ingredients">
+      <h4><i class="fas fa-list-ul"></i> Ingredients</h4>
+      <p id="modalIngredients"></p>
+    </div>
+    <button class="btn-primary modal-add-btn" id="modalAddBtn" onclick="addFromModal()">
+      <i class="fas fa-shopping-bag"></i> Add to Order
+    </button>
+  </div>
+</div>
+
+<!-- CUSTOMIZE MODAL -->
+<div class="customize-overlay" id="customizeOverlay" onclick="closeCustomize()"></div>
+<div class="customize-modal" id="customizeModal">
+  <div class="customize-modal-header">
+    <div class="customize-modal-title">
+      <span class="customize-header-icon">✨</span>
+      <div>
+        <h2>Build Your Own</h2>
+        <p>Mix and match your perfect order</p>
+      </div>
+    </div>
+    <button class="customize-close-btn" onclick="closeCustomize()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="customize-modal-body">
+    <div class="customize-step" id="cStep1">
+      <div class="customize-step-label"><span class="step-num">1</span> Choose a Category</div>
+      <div class="customize-category-grid" id="customizeCategoryGrid"></div>
+    </div>
+    <div class="customize-step" id="cStep2" style="display:none;">
+      <div class="customize-step-label"><span class="step-num">2</span> Choose Your Base</div>
+      <div class="customize-options-grid" id="customizeBaseGrid"></div>
+    </div>
+    <div class="customize-step" id="cStep3" style="display:none;">
+      <div class="customize-step-label"><span class="step-num">3</span> Add-ons <span class="step-optional">(Optional)</span></div>
+      <div class="customize-options-grid" id="customizeAddonGrid"></div>
+    </div>
+    <div class="customize-step" id="cStep4" style="display:none;">
+      <div class="customize-step-label"><span class="step-num">4</span> Size &amp; Preferences</div>
+      <div class="customize-row">
+        <div class="customize-sub-label">Size</div>
+        <div class="customize-options-row" id="customizeSizeGrid"></div>
+      </div>
+      <div class="customize-row" id="sweetnessRow">
+        <div class="customize-sub-label">Sweetness Level</div>
+        <div class="customize-options-row" id="customizeSweetnessGrid"></div>
+      </div>
+      <div class="customize-row" id="tempRow">
+        <div class="customize-sub-label">Temperature</div>
+        <div class="customize-options-row" id="customizeTempGrid"></div>
+      </div>
+    </div>
+    <div class="customize-step" id="cStep5" style="display:none;">
+      <div class="customize-step-label"><span class="step-num">5</span> Special Instructions <span class="step-optional">(Optional)</span></div>
+      <textarea class="customize-textarea" id="customizeNotes" placeholder="e.g. extra hot, less ice, no sugar on top..."></textarea>
+    </div>
+    <div class="customize-summary" id="customizeSummary" style="display:none;">
+      <div class="customize-summary-title"><i class="fas fa-receipt"></i> Your Custom Order</div>
+      <div id="customizeSummaryContent"></div>
+      <div class="customize-summary-price">Estimated Total: <strong id="customizeSummaryPrice">₱0.00</strong></div>
+    </div>
+  </div>
+  <div class="customize-modal-footer">
+    <button class="customize-nav-btn secondary" id="customizePrevBtn" onclick="customizePrev()" style="display:none;"><i class="fas fa-arrow-left"></i> Back</button>
+    <div class="customize-step-dots" id="customizeStepDots"></div>
+    <button class="customize-nav-btn primary" id="customizeNextBtn" onclick="customizeNext()">Next <i class="fas fa-arrow-right"></i></button>
+    <button class="customize-nav-btn add" id="customizeAddBtn" onclick="addCustomToCart()" style="display:none;"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+  </div>
+</div>
+
+<!-- LOGOUT CONFIRM -->
+<div class="logout-confirm-overlay hidden" id="logoutConfirmOverlay">
+  <div class="logout-confirm-box">
+    <div class="logout-confirm-icon"></div>
+    <h3>Leaving so soon?</h3>
+    <p>Are you sure you want to log out?</p>
+    <div class="confirm-btns">
+      <button class="confirm-cancel" onclick="closeLogoutConfirm()">Stay</button>
+      <button class="logout-confirm-yes" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Yes, Log Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="confirm-overlay hidden" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <h3 id="confirmTitle">Confirm Action</h3>
+    <p id="confirmMsg">Are you sure?</p>
+    <div class="confirm-btns">
+      <button class="confirm-cancel" onclick="closeConfirm()">Cancel</button>
+      <button class="confirm-delete" id="confirmYes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- GUEST NAME MODAL -->
+<div class="guest-name-overlay hidden" id="guestNameOverlay">
+  <div class="guest-name-box">
+    <div class="guest-name-icon">☕</div>
+    <h3>What's your name?</h3>
+    <p>Please enter your name so we can prepare your order.</p>
+    <div class="input-group" style="margin-top:16px;">
+      <label>Your Name</label>
+      <div class="input-wrap">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" id="guestNameInput" placeholder="e.g. Juan dela Cruz" maxlength="60" />
+      </div>
+    </div>
+    <div class="auth-error" id="guestNameError" style="margin-top:8px;"></div>
+    <div class="guest-name-btns">
+      <button class="confirm-cancel" onclick="closeGuestNameModal()">Cancel</button>
+      <button class="auth-btn" style="flex:1;" onclick="confirmGuestCheckout()">Place Order <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">☕</span>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<!-- CHECKOUT SUCCESS MODAL -->
+<div class="checkout-success-overlay hidden" id="checkoutSuccessOverlay">
+  <div class="checkout-success-box">
+    <canvas class="co-confetti" id="coConfettiCanvas"></canvas>
+
+    <div class="co-top-bar">
+      <div class="co-check-ring">
+        <div class="co-check-icon">✓</div>
+      </div>
+    </div>
+
+    <div class="co-body">
+      <p class="co-eyebrow">Order Confirmed</p>
+      <h2 class="co-title">Thank You, <em id="coCustomerName">Friend</em>!</h2>
+      <p class="co-subtitle">Your order is being lovingly prepared. We can't wait for you to taste it ☕</p>
+
+      <div class="co-order-card">
+        <div class="co-order-header">
+          <span><i class="fas fa-receipt"></i> Your Order</span>
+          <span class="co-total-badge" id="coTotal">₱0.00</span>
+        </div>
+        <div class="co-items-list" id="coItemsList"></div>
+
+      </div>
+
+      <div class="co-perks">
+        <div class="co-perk">
+          <span class="co-perk-icon">🎁</span>
+          <div>
+            <strong>Come back for a treat</strong>
+            <p>Every 5th order gets a free pastry on us!</p>
+          </div>
+        </div>
+        <div class="co-perk">
+          <span class="co-perk-icon">⭐</span>
+          <div>
+            <strong>You're our VIP</strong>
+            <p>Share us with friends &amp; earn surprise rewards.</p>
+          </div>
+        </div>
+        <div class="co-perk">
+          <span class="co-perk-icon">☕</span>
+          <div>
+            <strong>Happy Hour: 2–5 PM</strong>
+            <p>All drinks 5% off — daily, just for you.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="co-close-btn" onclick="closeCheckoutSuccess()">
+        <i class="fas fa-arrow-left"></i> Back to Menu
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
